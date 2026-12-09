@@ -1,3 +1,8 @@
+## 15.18
+Resolved bug: lfd didn't detect IMAP and POP3 login failures from Dovecot 2.4, which logs them as "Login aborted: ... (auth failed, N attempts in N secs) (auth_failed)" [#14](https://github.com/sentinelfirewall/sentinel/issues/14)
+Resolved bug: lfd didn't detect SMTP AUTH login failures on port 465, which Postfix logs as postfix/submissions/smtpd [#14](https://github.com/sentinelfirewall/sentinel/issues/14)
+Resolved bug: login tracking (LT_POP3D, LT_IMAPD) missed Dovecot 2.4 logins, logged as "Logged in:", and distributed SMTP login checks (LF_DISTSMTP) missed logins on port 465
+
 ## 15.17
 Resolved bug: upgrades did not update Perl modules - install scripts copied ConfigServer/ into /usr/local/csf/lib/Sentinel/ConfigServer/ instead of over /usr/local/csf/lib/Sentinel/, so upgraded servers kept running old modules (including without the 15.15 security and sshd-session fixes)
 Resolved bug: update checks randomly failed ("No Host option provided") because comment and blank lines in /etc/csf/downloadservers were used as download servers
